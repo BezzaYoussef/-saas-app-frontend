@@ -1,0 +1,72 @@
+<div class="parent">
+  <form class="child" [formGroup]="myForm" (ngSubmit)="onFormSubmit(myForm)">
+    <p class="title">Create an account</p>
+
+    <div class="name">
+      <p> name </p>
+      <div>
+        <div class="label">
+          <input type="name" formControlName="username">
+          <div class="popup" [ngClass]="{'show': invalidFields['username']}">username is not valid!</div>
+          <label>Username</label>
+        </div>
+      </div>
+      <div>
+        <div class="label">
+          <input type="name" formControlName="firstname">
+          <div class="popup" [ngClass]="{'show': invalidFields['firstname']}">firstname is not valid!</div>
+          <label>First Name</label>
+        </div>
+        <div class="label">
+          <input type="name" formControlName="lastname">
+          <div class="popup" [ngClass]="{'show': invalidFields['lastname']}">lastname is not valid!</div>
+          <label>Last Name</label>
+        </div>
+      </div>
+    </div>
+    <div class="email">
+      <p> Email </p>
+      <input type="email" formControlName="email">
+      <div class="popup" [ngClass]="{'show': invalidFields['email']}">email is not valid!</div>
+      <label>example&#64;example.com</label>
+    </div>
+    <div class="phone">
+      <p> Phone Number </p>
+      <input type="name" placeholder="(000) 000-000" formControlName="phone">
+      <div class="popup" [ngClass]="{'show': invalidFields['phone']}">phone is not valid!</div>
+    </div>
+    <div class="address">
+      <p> Address </p>
+      <div class="label">
+        <input type="name" formControlName="streetAddr">
+        <div class="popup" [ngClass]="{'show': invalidFields['streetAddr']}">streetAddr is not valid!</div>
+        <label>Street Address</label>
+      </div>
+      <div class="label">
+        <input type="name" formControlName="streetAddr2">
+        <div class="popup" [ngClass]="{'show': invalidFields['streetAddr2']}">streetAddr2 is not valid!</div>
+        <label>Street Address Line 2</label>
+      </div>
+      <div>
+        <div class="label">
+          <input type="name" formControlName="city">
+          <div class="popup" [ngClass]="{'show': invalidFields['city']}">city is not valid!</div>
+          <label>City</label>
+        </div>
+        <div class="label">
+          <input type="name" formControlName="state">
+          <div class="popup" [ngClass]="{'show': invalidFields['state']}">state is not valid!</div>
+          <label>State / Province</label>
+        </div>
+      </div>
+      <div>
+        <input type="name" formControlName="zipCode">
+        <div class="popup" [ngClass]="{'show': invalidFields['zipCode']}">zipCode is not valid!</div>
+      </div>
+      <label>Postal / Zip Code</label>
+    </div>
+    <div class="submit">
+      <input type="submit" value="Submit">
+    </div>
+  </form>
+</div>

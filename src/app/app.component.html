@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Widget Builder - SaaS Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section" *ngIf="!showWidgetBuilder">
+      <div class="hero-content">
+        <div class="hero-icon">
+          <i class="fas fa-palette"></i>
+        </div>
+        <h1 class="hero-title">Widget Builder</h1>
+        <p class="hero-subtitle">Create stunning, interactive widgets for your SaaS platform with our powerful drag-and-drop builder</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <i class="fas fa-magic"></i>
+            <h3>Visual Builder</h3>
+            <p>Drag and drop components to create beautiful widgets instantly</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-eye"></i>
+            <h3>Live Preview</h3>
+            <p>See your changes in real-time across desktop, tablet, and mobile</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-code"></i>
+            <h3>Code Editor</h3>
+            <p>Fine-tune your HTML, CSS, and JavaScript with our advanced editor</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-database"></i>
+            <h3>Save & Share</h3>
+            <p>Store your widgets in the database and share them across your platform</p>
+          </div>
+        </div>
+        
+        <div class="cta-section">
+          <button (click)="showWidgetBuilder = true" class="cta-button">
+            <i class="fas fa-rocket"></i>
+            Launch Widget Builder
+          </button>
+          <button (click)="loadDemoWidget(); showWidgetBuilder = true" class="demo-button">
+            <i class="fas fa-play"></i>
+            Try Demo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Widget Builder Modal -->
+    <div class="widget-builder-modal" *ngIf="showWidgetBuilder">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <div class="header-content">
+            <div class="header-left">
+              <h2><i class="fas fa-palette"></i> Widget Builder</h2>
+              <div class="status-indicator">
+                <i class="fas fa-circle"></i>
+                Ready
+              </div>
+            </div>
+            <div class="header-right">
+              <div class="action-buttons">
+                <div class="normal-actions" *ngIf="!isEditing">
+                  <button (click)="saveWidget()" class="action-btn primary">
+                    <i class="fas fa-save"></i>
+                    Save Widget
+                  </button>
+                  <button (click)="clearWidget()" class="action-btn secondary">
+                    <i class="fas fa-trash"></i>
+                    Clear
+                  </button>
+                </div>
+                <div class="edit-actions" *ngIf="isEditing">
+                  <div class="edit-mode-indicator">
+                    <i class="fas fa-edit"></i>
+                    Editing Mode
+                  </div>
+                  <button (click)="updateWidget()" class="edit-btn primary">
+                    <i class="fas fa-save"></i>
+                    Update
+                  </button>
+                  <button (click)="cancelEdit()" class="edit-btn secondary">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+              <button (click)="closeModal()" class="close-btn">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body">
+          
+          <!-- Tab Navigation -->
+          <div class="tab-navigation">
+            <button [class.active]="activeTab === 'design'" (click)="onTabChange('design')" class="tab-btn">
+              <i class="fas fa-edit"></i>
+              Design
+            </button>
+            <button [class.active]="activeTab === 'preview'" (click)="onTabChange('preview')" class="tab-btn">
+              <i class="fas fa-eye"></i>
+              Preview
+            </button>
+            <button [class.active]="activeTab === 'code'" (click)="onTabChange('code')" class="tab-btn">
+              <i class="fas fa-code"></i>
+              Code
+            </button>
+            <button [class.active]="activeTab === 'database'" (click)="onTabChange('database')" class="tab-btn">
+              <i class="fas fa-database"></i>
+              Database
+            </button>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="tab-content">
+            
+            <!-- Design Tab -->
+            <div *ngIf="activeTab === 'design'" class="design-tab">
+              <div class="design-layout">
+                
+                <!-- Components Panel -->
+                <div class="components-panel">
+                  <div class="panel-header">
+                    <h3><i class="fas fa-cubes"></i> Components</h3>
+                    <p>Drag elements to build your widget</p>
+                  </div>
+                  
+                  <div class="components-grid">
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'heading')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-heading"></i></div>
+                      <div class="component-info">
+                        <h4>Heading</h4>
+                        <p>Title and subtitle elements</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'paragraph')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-paragraph"></i></div>
+                      <div class="component-info">
+                        <h4>Paragraph</h4>
+                        <p>Text content with rich formatting</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'button')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-square"></i></div>
+                      <div class="component-info">
+                        <h4>Button</h4>
+                        <p>Interactive button with hover effects</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'image')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-image"></i></div>
+                      <div class="component-info">
+                        <h4>Image</h4>
+                        <p>Responsive image with caption</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'divider')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-minus"></i></div>
+                      <div class="component-info">
+                        <h4>Divider</h4>
+                        <p>Horizontal line separator</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'container')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-square-full"></i></div>
+                      <div class="component-info">
+                        <h4>Container</h4>
+                        <p>Flexible container for grouping</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'form')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-wpforms"></i></div>
+                      <div class="component-info">
+                        <h4>Form</h4>
+                        <p>Contact form with validation</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'list')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-list"></i></div>
+                      <div class="component-info">
+                        <h4>List</h4>
+                        <p>Ordered and unordered lists</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'card')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-id-card"></i></div>
+                      <div class="component-info">
+                        <h4>Card</h4>
+                        <p>Content card with shadow</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'pricing')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-tags"></i></div>
+                      <div class="component-info">
+                        <h4>Pricing</h4>
+                        <p>Complete pricing widget</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'navigation')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-bars"></i></div>
+                      <div class="component-info">
+                        <h4>Navigation</h4>
+                        <p>Menu and navigation bar</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'footer')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-shoe-prints"></i></div>
+                      <div class="component-info">
+                        <h4>Footer</h4>
+                        <p>Page footer with links</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'hero')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-star"></i></div>
+                      <div class="component-info">
+                        <h4>Hero Section</h4>
+                        <p>Main banner area</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'gallery')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-images"></i></div>
+                      <div class="component-info">
+                        <h4>Gallery</h4>
+                        <p>Image gallery grid</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'testimonial')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-quote-left"></i></div>
+                      <div class="component-info">
+                        <h4>Testimonial</h4>
+                        <p>Customer reviews</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'contact')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-envelope"></i></div>
+                      <div class="component-info">
+                        <h4>Contact</h4>
+                        <p>Contact form section</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'social')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-share-alt"></i></div>
+                      <div class="component-info">
+                        <h4>Social Media</h4>
+                        <p>Social media links</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'video')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-play-circle"></i></div>
+                      <div class="component-info">
+                        <h4>Video</h4>
+                        <p>Embedded video player</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'map')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-map-marker-alt"></i></div>
+                      <div class="component-info">
+                        <h4>Map</h4>
+                        <p>Interactive map embed</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'table')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-table"></i></div>
+                      <div class="component-info">
+                        <h4>Table</h4>
+                        <p>Data table component</p>
+                      </div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" (dragstart)="onDragStart($event, 'chart')" (dragend)="onDragEnd($event)">
+                      <div class="component-icon"><i class="fas fa-chart-bar"></i></div>
+                      <div class="component-info">
+                        <h4>Chart</h4>
+                        <p>Data visualization</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Quick Actions -->
+                  <div class="quick-actions">
+                    <button (click)="loadDemoWidget()" class="quick-btn">
+                      <i class="fas fa-magic"></i> Load Demo
+                    </button>
+                    <button (click)="loadSimpleTestWidget()" class="quick-btn">
+                      <i class="fas fa-vial"></i> Test Widget
+                    </button>
+                    <button (click)="loadPricingPackagesTest()" class="quick-btn">
+                      <i class="fas fa-tags"></i> Pricing Packages
+                    </button>
+                    <button (click)="testPreview()" class="quick-btn">
+                      <i class="fas fa-bug"></i> Test Preview
+                    </button>
+                    <button (click)="forcePreviewTest()" class="quick-btn">
+                      <i class="fas fa-bolt"></i> Force Test
+                    </button>
+                    <button (click)="clearWidget()" class="quick-btn">
+                      <i class="fas fa-trash"></i> Clear All
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="canvas-area">
+                  <div class="canvas-header">
+                    <h3><i class="fas fa-edit"></i> Canvas</h3>
+                    <div class="canvas-controls">
+                      <button (click)="setPreviewMode('desktop')" class="view-btn active">
+                        <i class="fas fa-desktop"></i>
+                      </button>
+                      <button (click)="setPreviewMode('tablet')" class="view-btn">
+                        <i class="fas fa-tablet-alt"></i>
+                      </button>
+                      <button (click)="setPreviewMode('mobile')" class="view-btn">
+                        <i class="fas fa-mobile-alt"></i>
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <div class="canvas-container">
+                    <div class="canvas" 
+                         #editorContainer
+                         id="editorContainer"
+                         (dragover)="onDragOver($event)"
+                         (drop)="onDrop($event, 'editorContainer')"
+                         [class.dragover]="isDragging">
+                      <div class="drop-hint" *ngIf="!currentHtml">
+                        <i class="fas fa-arrow-down"></i>
+                        <p>Drag components here to start building</p>
+                      </div>
+                      <div [innerHTML]="safeHtml(currentHtml)" *ngIf="currentHtml"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview Tab -->
+            <div *ngIf="activeTab === 'preview'" class="preview-tab">
+              <div class="preview-header">
+                <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                <div class="preview-controls">
+                  <button (click)="setPreviewMode('desktop')" class="view-btn active">
+                    <i class="fas fa-desktop"></i> Desktop
+                  </button>
+                  <button (click)="setPreviewMode('tablet')" class="view-btn">
+                    <i class="fas fa-tablet-alt"></i> Tablet
+                  </button>
+                  <button (click)="setPreviewMode('mobile')" class="view-btn">
+                    <i class="fas fa-mobile-alt"></i> Mobile
+                  </button>
+                </div>
+              </div>
+              
+              <div class="preview-container">
+                <div class="preview-frame" 
+                     #previewContainer
+                     id="previewContainer"
+                     [class.preview-desktop]="true"
+                     [innerHTML]="safeHtml(currentHtml)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Tab -->
+            <div *ngIf="activeTab === 'code'" class="code-tab">
+              <div class="code-header">
+                <h3><i class="fas fa-code"></i> Code Editor</h3>
+                <div class="code-actions">
+                  <button (click)="copyCode()" class="code-btn">
+                    <i class="fas fa-copy"></i> Copy
+                  </button>
+                  <button (click)="exportWidget()" class="code-btn">
+                    <i class="fas fa-download"></i> Export
+                  </button>
+                </div>
+              </div>
+              
+              <div class="code-tabs">
+                <button [class.active]="codeTab === 'html'" (click)="codeTab = 'html'" class="code-tab-btn">
+                  <i class="fab fa-html5"></i> HTML
+                </button>
+                <button [class.active]="codeTab === 'css'" (click)="codeTab = 'css'" class="code-tab-btn">
+                  <i class="fab fa-css3-alt"></i> CSS
+                </button>
+                <button [class.active]="codeTab === 'js'" (click)="codeTab = 'js'" class="code-tab-btn">
+                  <i class="fab fa-js-square"></i> JavaScript
+                </button>
+              </div>
+              
+              <div class="code-editor">
+                <textarea *ngIf="codeTab === 'html'" 
+                          [(ngModel)]="currentHtml" 
+                          rows="20" 
+                          placeholder="HTML code will appear here..."
+                          readonly></textarea>
+                <textarea *ngIf="codeTab === 'css'" 
+                          [(ngModel)]="currentCss" 
+                          rows="20" 
+                          placeholder="CSS code will appear here..."
+                          readonly></textarea>
+                <textarea *ngIf="codeTab === 'js'" 
+                          [(ngModel)]="currentJs" 
+                          rows="20" 
+                          placeholder="JavaScript code will appear here..."
+                          readonly></textarea>
+              </div>
+            </div>
+
+            <!-- Database Tab -->
+            <div *ngIf="activeTab === 'database'" class="database-tab">
+              <div class="database-header">
+                <h3><i class="fas fa-database"></i> Database Operations</h3>
+                <div class="database-actions">
+                  <button (click)="saveWidget()" class="db-btn primary">
+                    <i class="fas fa-save"></i> Save Widget
+                  </button>
+                  <button (click)="loadWidgetsFromBackend()" class="db-btn">
+                    <i class="fas fa-download"></i> Load Widgets
+                  </button>
+                  <button (click)="getWidgetStats()" class="db-btn">
+                    <i class="fas fa-chart-bar"></i> Statistics
+                  </button>
+                </div>
+              </div>
+              
+              <div class="database-info">
+                <div class="info-card">
+                  <h4><i class="fas fa-server"></i> Backend Status</h4>
+                  <p><strong>URL:</strong> http://localhost:3000</p>
+                  <p><strong>Database:</strong> MongoDB</p>
+                  <p><strong>Status:</strong> <span class="status-indicator"><i class="fas fa-circle"></i> Connected</span></p>
+                </div>
+              </div>
+              
+              <!-- Widget List -->
+              <div class="widget-list" *ngIf="widgets.length > 0">
+                <h4><i class="fas fa-list"></i> Saved Widgets</h4>
+                <div class="widget-grid">
+                  <div *ngFor="let widget of widgets" class="widget-card">
+                    <div class="widget-header">
+                      <h5>{{ widget.name }}</h5>
+                      <div class="widget-actions">
+                        <button (click)="editWidget(widget); $event.stopPropagation()" class="action-btn edit" title="Edit Widget">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button (click)="deleteWidget(widget.id); $event.stopPropagation()" class="action-btn delete" title="Delete Widget">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="widget-info">
+                      <p><strong>Category:</strong> {{ widget.category }}</p>
+                      <p><strong>Status:</strong> 
+                        <span [class]="widget.isActive ? 'status-active' : 'status-inactive'">
+                          {{ widget.isActive ? 'Active' : 'Inactive' }}
+                        </span>
+                      </p>
+                      <p><strong>Created:</strong> {{ widget.createdAt | date:'short' }}</p>
+                    </div>
+                    <div class="widget-preview">
+                      <div class="preview-frame" [innerHTML]="safeHtml(widget.html)"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Empty State -->
+              <div class="empty-state" *ngIf="widgets.length === 0">
+                <i class="fas fa-box-open"></i>
+                <h4>No Widgets Found</h4>
+                <p>Create your first widget by dragging components to the canvas and clicking "Save Widget".</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
