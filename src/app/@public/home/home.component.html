@@ -1,0 +1,608 @@
+<div class="home-fullscreen">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">🎨</span>
+          <span class="logo-text">WidgetBuilder</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <div class="nav-dropdown">
+          <a href="#features" class="nav-link">Features ▼</a>
+          <div class="dropdown-content">
+            <a href="#visual-builder">Visual Builder</a>
+            <a href="#responsive-design">Responsive Design</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#security">Security</a>
+            <a href="#api-integration">API Integration</a>
+            <a href="#team-collaboration">Team Collaboration</a>
+          </div>
+        </div>
+        <a href="#components" class="nav-link">Components</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+              <div class="header-right">
+          <div class="auth-buttons" *ngIf="!isAuthenticated">
+            <button class="btn-secondary" (click)="navigateToSignin()">Sign In</button>
+            <button class="btn-primary" (click)="navigateToSignup()">Sign Up</button>
+          </div>
+          <div class="user-menu" *ngIf="isAuthenticated">
+            <div class="user-info">
+              <span class="user-name">{{ userName || userEmail }}</span>
+              <button class="btn-primary dashboard-btn" (click)="navigateToDashboard()">Dashboard</button>
+              <button class="btn-secondary sign-out-btn" (click)="signOut()">Sign Out</button>
+            </div>
+          </div>
+        </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-icon">🚀</div>
+        <h1 class="hero-title">Build Amazing Widgets</h1>
+        <p class="hero-subtitle">Create stunning, interactive widgets for your website with our powerful drag-and-drop builder</p>
+        <div class="cta-section">
+          <button class="cta-button primary" (click)="navigateToWidgetBuilder()">
+            Start Building
+          </button>
+          <button class="cta-button secondary">
+            Learn More
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image">
+          <div class="mockup-widget">
+            <div class="widget-header">Sample Widget</div>
+            <div class="widget-content">
+              <div class="widget-element">📊 Chart Element</div>
+              <div class="widget-element">📝 Text Block</div>
+              <div class="widget-element">🔘 Button</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components Showcase -->
+  <section id="components" class="components-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Rich Component Library</h2>
+        <p>Everything you need to build professional widgets</p>
+      </div>
+      <div class="components-grid">
+        <div class="component-category">
+          <h3>📝 Text Elements</h3>
+          <div class="component-items">
+            <div class="component-item">
+              <span class="component-icon">H1</span>
+              <span class="component-name">Heading 1</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">H2</span>
+              <span class="component-name">Heading 2</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">H3</span>
+              <span class="component-name">Heading 3</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">P</span>
+              <span class="component-name">Paragraph</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">💬</span>
+              <span class="component-name">Quote</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📋</span>
+              <span class="component-name">List</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-category">
+          <h3>🎨 Interactive Elements</h3>
+          <div class="component-items">
+            <div class="component-item">
+              <span class="component-icon">🔘</span>
+              <span class="component-name">Button</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📝</span>
+              <span class="component-name">Input Field</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📋</span>
+              <span class="component-name">Form</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🔗</span>
+              <span class="component-name">Link</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🎯</span>
+              <span class="component-name">Modal</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📱</span>
+              <span class="component-name">Slider</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📝</span>
+              <span class="component-name">Input Field</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📋</span>
+              <span class="component-name">Textarea</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">☑️</span>
+              <span class="component-name">Checkbox</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🔘</span>
+              <span class="component-name">Radio Button</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📊</span>
+              <span class="component-name">Progress Bar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-category">
+          <h3>🖼️ Media Elements</h3>
+          <div class="component-items">
+            <div class="component-item">
+              <span class="component-icon">🖼️</span>
+              <span class="component-name">Image</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🎥</span>
+              <span class="component-name">Video Player</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🎵</span>
+              <span class="component-name">Audio Player</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📷</span>
+              <span class="component-name">Image Gallery</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🎬</span>
+              <span class="component-name">Video Gallery</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🖼️</span>
+              <span class="component-name">Carousel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-category">
+          <h3>📊 Data Elements</h3>
+          <div class="component-items">
+            <div class="component-item">
+              <span class="component-icon">📈</span>
+              <span class="component-name">Chart</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📋</span>
+              <span class="component-name">Table</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📊</span>
+              <span class="component-name">Data Grid</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📅</span>
+              <span class="component-name">Calendar</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">⏰</span>
+              <span class="component-name">Timer</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📊</span>
+              <span class="component-name">Counter</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-category">
+          <h3>🌐 Integration Elements</h3>
+          <div class="component-items">
+            <div class="component-item">
+              <span class="component-icon">🗺️</span>
+              <span class="component-name">Map</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📧</span>
+              <span class="component-name">Contact Form</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">💬</span>
+              <span class="component-name">Chat Widget</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🔍</span>
+              <span class="component-name">Search Box</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📱</span>
+              <span class="component-name">Social Feed</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📰</span>
+              <span class="component-name">News Feed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-category">
+          <h3>🎯 Advanced Elements</h3>
+          <div class="component-items">
+            <div class="component-item">
+              <span class="component-icon">🎮</span>
+              <span class="component-name">Game Widget</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🎨</span>
+              <span class="component-name">Color Picker</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📊</span>
+              <span class="component-name">Polls</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">⭐</span>
+              <span class="component-name">Rating System</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">📝</span>
+              <span class="component-name">Rich Text Editor</span>
+            </div>
+            <div class="component-item">
+              <span class="component-icon">🎯</span>
+              <span class="component-name">Custom HTML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Pricing Package Example -->
+  <section class="test-pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Test Our Pricing Package</h2>
+        <p>Try our Pro plan with a 14-day free trial</p>
+      </div>
+      <div class="test-pricing-card">
+        <div class="test-pricing-header">
+          <div class="test-badge">Free Trial</div>
+          <h3>Pro Plan - 14 Days Free</h3>
+          <div class="test-price">
+            <span class="test-currency">$</span>
+            <span class="test-amount">0</span>
+            <span class="test-period">for 14 days</span>
+          </div>
+          <p>Then $29/month. Cancel anytime.</p>
+        </div>
+        <div class="test-pricing-features">
+          <h4>What's included:</h4>
+          <ul>
+            <li>✅ Unlimited widgets</li>
+            <li>✅ All premium components</li>
+            <li>✅ Advanced customization</li>
+            <li>✅ Analytics dashboard</li>
+            <li>✅ Team collaboration</li>
+            <li>✅ API access</li>
+            <li>✅ Priority support</li>
+            <li>✅ Custom branding</li>
+          </ul>
+        </div>
+        <div class="test-pricing-action">
+          <button class="test-trial-btn" (click)="navigateToSignup()">Start Free Trial</button>
+          <p class="test-note">No credit card required • 14-day free trial</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Grid -->
+  <section id="features" class="feature-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Powerful Features</h2>
+        <p>Everything you need to create professional widgets</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Visual Builder</h3>
+          <p>Drag and drop interface for easy widget creation</p>
+        </div>
+        <div class="feature-card">
+          <div class="component-icon">📱</div>
+          <h3>Responsive Design</h3>
+          <p>Widgets that look great on all devices</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Performance</h3>
+          <p>Lightweight widgets that load quickly</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔧</div>
+          <h3>Easy Customization</h3>
+          <p>Customize colors, fonts, and layouts easily</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Real-time Preview</h3>
+          <p>See changes instantly as you build</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Analytics Integration</h3>
+          <p>Track widget performance and user interactions</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Security First</h3>
+          <p>Built with enterprise-grade security</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>One-Click Export</h3>
+          <p>Export widgets as HTML, CSS, and JavaScript</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Team Collaboration</h3>
+          <p>Work together with your team in real-time</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Mobile Optimized</h3>
+          <p>Widgets automatically adapt to mobile screens</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Theme Support</h3>
+          <p>Multiple themes and color schemes available</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <h3>API Integration</h3>
+          <p>Connect with external services and APIs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Choose Your Plan</h2>
+        <p>Start free and scale as you grow</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Starter</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">0</span>
+              <span class="period">/month</span>
+            </div>
+            <p>Perfect for getting started</p>
+          </div>
+          <div class="pricing-features">
+            <ul>
+              <li>✅ 5 widgets per month</li>
+              <li>✅ Basic components</li>
+              <li>✅ Responsive design</li>
+              <li>✅ Community support</li>
+              <li>✅ Export to HTML/CSS</li>
+              <li>❌ Advanced analytics</li>
+              <li>❌ Team collaboration</li>
+              <li>❌ Custom domains</li>
+            </ul>
+          </div>
+          <div class="pricing-action">
+            <button class="btn-secondary">Get Started Free</button>
+          </div>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-header">
+            <h3>Pro</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">29</span>
+              <span class="period">/month</span>
+            </div>
+            <p>For growing businesses</p>
+          </div>
+          <div class="pricing-features">
+            <ul>
+              <li>✅ Unlimited widgets</li>
+              <li>✅ All components</li>
+              <li>✅ Advanced customization</li>
+              <li>✅ Priority support</li>
+              <li>✅ Analytics dashboard</li>
+              <li>✅ Team collaboration</li>
+              <li>✅ API access</li>
+              <li>✅ Custom branding</li>
+            </ul>
+          </div>
+          <div class="pricing-action">
+            <button class="btn-primary">Start Pro Trial</button>
+          </div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Enterprise</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">99</span>
+              <span class="period">/month</span>
+            </div>
+            <p>For large organizations</p>
+          </div>
+          <div class="pricing-features">
+            <ul>
+              <li>✅ Everything in Pro</li>
+              <li>✅ White-label solution</li>
+              <li>✅ Custom integrations</li>
+              <li>✅ Dedicated support</li>
+              <li>✅ Advanced security</li>
+              <li>✅ SLA guarantee</li>
+              <li>✅ Custom development</li>
+              <li>✅ On-premise option</li>
+            </ul>
+          </div>
+          <div class="pricing-action">
+            <button class="btn-secondary">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Content -->
+  <section class="content-section">
+    <div class="container">
+      <!-- Why Choose Our Widget Builder? -->
+      <div class="benefits-section">
+        <h2>Why Choose Our Widget Builder?</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">🎯</div>
+            <h3>User-Friendly</h3>
+            <p>Intuitive interface designed for users of all skill levels</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">🚀</div>
+            <h3>High Performance</h3>
+            <p>Optimized code that ensures fast loading times</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">🛡️</div>
+            <h3>Secure</h3>
+            <p>Built with security best practices in mind</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">📊</div>
+            <h3>Analytics Ready</h3>
+            <p>Track widget performance and user interactions</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Getting Started -->
+      <div class="steps-section">
+        <h2>Getting Started</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Choose Template</h3>
+            <p>Select from our library of pre-built templates</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Customize Design</h3>
+            <p>Drag and drop elements to create your perfect widget</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Publish & Share</h3>
+            <p>Export your widget and embed it on your website</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <span class="logo-icon">🎨</span>
+            <span class="logo-text">WidgetBuilder</span>
+          </div>
+          <p class="footer-description">
+            Create stunning widgets for your website with our powerful drag-and-drop builder.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">🐦</a>
+            <a href="#" class="social-link">📷</a>
+            <a href="#" class="social-link">💼</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#templates">Templates</a></li>
+            <li><a href="#integrations">Integrations</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#press">Press</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#help">Help Center</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#docs">Documentation</a></li>
+            <li><a href="#status">Status</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2024 WidgetBuilder. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#cookies">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

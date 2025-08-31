@@ -5,13 +5,19 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { StoreModule } from '@ngrx/store';
 import { HttpClientModule } from '@angular/common/http';
-import { SignupModule } from './@shared/signup/signup.module';
-import { WidgetBuilderComponent } from './@features/widget-builder/components/widget-builder.component';
-import { WidgetBuilderService } from './@features/widget-builder/services/widget-builder.service';
+import { WidgetBuilderModule } from './@features/widget-builder/widget-builder.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HomeComponent } from './@public/home/home.component';
+import { SigninComponent } from './@public/auth/signin/signin.component';
+import { SignupComponent } from './@public/auth/signup/signup.component';
 
 @NgModule({
-  declarations: [AppComponent, WidgetBuilderComponent],
+  declarations: [
+    AppComponent, 
+    HomeComponent,
+    SigninComponent,
+    SignupComponent
+  ],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -21,10 +27,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     FormsModule,
     ReactiveFormsModule,
 
-    // new module
-    SignupModule
+    // Feature modules
+    WidgetBuilderModule
   ],
-  providers: [WidgetBuilderService],
+  providers: [],
   bootstrap: [AppComponent],
 })
 export class AppModule { }

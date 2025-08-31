@@ -1,13 +1,20 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 
 // Components
 import { WidgetBuilderComponent } from './components/widget-builder.component';
 
 // Services
 import { WidgetBuilderService } from './services/widget-builder.service';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: WidgetBuilderComponent
+  }
+];
 
 @NgModule({
   declarations: [
@@ -17,7 +24,7 @@ import { WidgetBuilderService } from './services/widget-builder.service';
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    RouterModule
+    RouterModule.forChild(routes)
   ],
   providers: [
     WidgetBuilderService

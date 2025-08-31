@@ -31,7 +31,7 @@ export interface WidgetListResponse {
   providedIn: 'root'
 })
 export class WidgetBuilderService {
-  private readonly baseUrl = 'http://localhost:3000/api/widgets';
+  private readonly baseUrl = 'http://localhost:3002/api/widgets';
 
   constructor(private http: HttpClient) {}
 
@@ -89,7 +89,7 @@ export class WidgetBuilderService {
 
   // Generate iframe embed code
   generateIframeCode(widgetId: string, width: string = '100%', height: string = '600px'): string {
-    return `<iframe src="http://localhost:3000/api/widgets/${widgetId}/embed" 
+    return `<iframe src="http://localhost:3002/api/widgets/${widgetId}/embed" 
             width="${width}" 
             height="${height}" 
             frameborder="0" 

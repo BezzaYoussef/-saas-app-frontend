@@ -58,6 +58,9 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "port": 57502
+          },
           "configurations": {
             "production": {
               "browserTarget": "saas:build:production"

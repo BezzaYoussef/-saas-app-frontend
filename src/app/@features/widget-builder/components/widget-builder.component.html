@@ -1,132 +1,398 @@
-<div class="widget-builder">
+<div class="widget-builder-fullscreen">
+  <!-- Header -->
   <div class="header">
-    <h1>Widget Builder</h1>
-    <p>Create amazing widgets with our drag-and-drop editor</p>
-  </div>
-
-  <!-- Widget Form -->
-  <div class="widget-form-section">
-    <h3>Widget Information</h3>
-    <form [formGroup]="widgetForm" class="widget-form">
-      <div class="form-group">
-        <label for="name">Widget Name:</label>
-        <input type="text" id="name" formControlName="name" placeholder="Enter widget name">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Widget Builder</h1>
+        <span class="status">Ready</span>
       </div>
-      
-      <div class="form-group">
-        <label for="description">Description:</label>
-        <textarea id="description" formControlName="description" placeholder="Enter widget description"></textarea>
-      </div>
-      
-      <div class="form-group">
-        <label for="category">Category:</label>
-        <select id="category" formControlName="category">
-          <option value="general">General</option>
-          <option value="pricing">Pricing</option>
-          <option value="contact">Contact</option>
-          <option value="newsletter">Newsletter</option>
-        </select>
-      </div>
-      
-      <div class="form-group">
-        <label>
-          <input type="checkbox" formControlName="isActive"> Active Widget
-        </label>
-      </div>
-    </form>
-  </div>
-
-  <!-- Tabs -->
-  <div class="tabs">
-    <div class="tab-buttons">
-      <button [class.active]="activeTabIndex === 0" (click)="activeTabIndex = 0">Design</button>
-      <button [class.active]="activeTabIndex === 1" (click)="activeTabIndex = 1">Preview</button>
-      <button [class.active]="activeTabIndex === 2" (click)="activeTabIndex = 2">Code</button>
-    </div>
-
-    <!-- Design Tab -->
-    <div *ngIf="activeTabIndex === 0" class="tab-content">
-      <div class="toolbar">
-        <button (click)="saveWidget()" [disabled]="!isEditorLoaded || !widgetForm.valid">
+      <div class="header-actions">
+        <button class="btn-export" (click)="exportProject()" [disabled]="!isEditorLoaded">
+          <i class="icon-export">📤</i>
+          Export
+        </button>
+        <button class="btn-import" (click)="triggerImport()" [disabled]="!isEditorLoaded">
+          <i class="icon-import">📥</i>
+          Import
+        </button>
+        <input type="file" id="importFile" accept=".json" (change)="importProject($event)" style="display: none;">
+        <button class="btn-save" (click)="saveWidget()" [disabled]="!isEditorLoaded">
+          <i class="icon-save">💾</i>
           Save Widget
         </button>
-        <button (click)="exportWidget()" [disabled]="!isEditorLoaded">
-          Export Code
+        <button class="btn-reset" (click)="resetCanvas()" [disabled]="!isEditorLoaded">
+          <i class="icon-reset">🔄</i>
+          Reset
         </button>
-        <button (click)="clearEditor()" [disabled]="!isEditorLoaded">
-          Clear Editor
+        <button class="btn-close">
+          <i class="icon-close">×</i>
         </button>
-      </div>
-      
-      <div class="editor-container">
-        <div #editorContainer class="vvvebjs-editor"></div>
-      </div>
-    </div>
-
-    <!-- Preview Tab -->
-    <div *ngIf="activeTabIndex === 1" class="tab-content">
-      <div class="preview-controls">
-        <button (click)="setPreviewMode('desktop')" [disabled]="!isEditorLoaded">Desktop</button>
-        <button (click)="setPreviewMode('tablet')" [disabled]="!isEditorLoaded">Tablet</button>
-        <button (click)="setPreviewMode('mobile')" [disabled]="!isEditorLoaded">Mobile</button>
-      </div>
-      
-      <div class="preview-container">
-        <div #previewContainer class="preview-frame"></div>
-      </div>
-    </div>
-
-    <!-- Code Tab -->
-    <div *ngIf="activeTabIndex === 2" class="tab-content">
-      <div class="code-tabs">
-        <div class="code-tab-buttons">
-          <button [class.active]="codeTabIndex === 0" (click)="codeTabIndex = 0">HTML</button>
-          <button [class.active]="codeTabIndex === 1" (click)="codeTabIndex = 1">CSS</button>
-          <button [class.active]="codeTabIndex === 2" (click)="codeTabIndex = 2">JavaScript</button>
-        </div>
-        
-        <div *ngIf="codeTabIndex === 0" class="code-editor">
-          <textarea [(ngModel)]="currentHtml" rows="20" placeholder="HTML code here..."></textarea>
-        </div>
-        
-        <div *ngIf="codeTabIndex === 1" class="code-editor">
-          <textarea [(ngModel)]="currentCss" rows="20" placeholder="CSS code here..."></textarea>
-        </div>
-        
-        <div *ngIf="codeTabIndex === 2" class="code-editor">
-          <textarea [(ngModel)]="currentJs" rows="20" placeholder="JavaScript code here..."></textarea>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- Component Library -->
-  <div class="component-library">
-    <h3>Component Library</h3>
-    <div class="components-grid">
-      <div class="component-item" (click)="addComponent('text')">
-        <span class="component-icon">T</span>
-        <span class="component-name">Text</span>
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <div class="nav-tab" [class.active]="activeTabIndex === 0" (click)="onNavTabClick(0)">
+      <i class="icon-design">✏️</i>
+      Design
+    </div>
+    <div class="nav-tab" [class.active]="activeTabIndex === 1" (click)="onNavTabClick(1)">
+      <i class="icon-preview">👁️</i>
+      Preview
+    </div>
+    <div class="nav-tab" [class.active]="activeTabIndex === 2" (click)="onNavTabClick(2)">
+      <i class="icon-code">&lt;/&gt;</i>
+      Code
+    </div>
+    <div class="nav-tab" [class.active]="activeTabIndex === 3" (click)="onNavTabClick(3)">
+      <i class="icon-database">🗄️</i>
+      Database
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <!-- Left Sidebar - Components -->
+    <div class="sidebar-left">
+      <div class="sidebar-header">
+        <h3>Components</h3>
+        <p>Drag elements to build your widget</p>
       </div>
-      <div class="component-item" (click)="addComponent('heading')">
-        <span class="component-icon">H</span>
-        <span class="component-name">Heading</span>
+      
+      <!-- Basic Elements Section -->
+      <div class="component-section">
+        <h4 class="section-title">Basic Elements</h4>
+        <div class="components-grid">
+          <div *ngFor="let element of basicElements" 
+               class="component-item" 
+               draggable="true" 
+               (dragstart)="onDragStart($event, element.type)" 
+               (click)="addComponent(element.type)">
+            <div class="component-icon">{{element.icon}}</div>
+            <div class="component-info">
+              <div class="component-name">{{element.name}}</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="component-item" (click)="addComponent('button')">
-        <span class="component-icon">B</span>
-        <span class="component-name">Button</span>
+
+      <!-- Reusable Components Section -->
+      <div class="component-section">
+        <h4 class="section-title">Reusable Components</h4>
+        <div class="components-grid">
+          <div *ngFor="let component of reusableComponents" 
+               class="component-item" 
+               draggable="true" 
+               (dragstart)="onDragStart($event, component.type)" 
+               (click)="addComponent(component.type)">
+            <div class="component-icon">{{component.icon}}</div>
+            <div class="component-info">
+              <div class="component-name">{{component.name}}</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="component-item" (click)="addComponent('image')">
-        <span class="component-icon">I</span>
-        <span class="component-name">Image</span>
+    </div>
+
+    <!-- Main Canvas Area -->
+    <div class="canvas-area">
+      <div class="canvas-header">
+        <!-- Responsive Design Controls -->
+        <div class="responsive-controls">
+          <span class="control-label">Device Preview:</span>
+          <div class="device-buttons">
+            <button *ngFor="let device of deviceModes" 
+                    class="device-btn" 
+                    [class.active]="currentDeviceMode === device.name.toLowerCase()"
+                    (click)="setDeviceModeFromName(device.name)">
+              <span class="device-icon">{{device.icon}}</span>
+              <span class="device-name">{{device.name}}</span>
+            </button>
+          </div>
+        </div>
+        <div class="canvas-header-main">
+          <h3>Canvas</h3>
+          <div class="canvas-controls">
+          <button class="btn-undo" (click)="undo()" [disabled]="undoStack.length === 0">
+            <i class="icon-undo">↶</i>
+          </button>
+          <button class="btn-redo" (click)="redo()" [disabled]="redoStack.length === 0">
+            <i class="icon-redo">↷</i>
+          </button>
+          <button class="btn-snap" [class.active]="snapToGrid" (click)="snapToGrid = !snapToGrid">
+            <i class="icon-snap">⊞</i>
+          </button>
+          <button class="btn-guides" [class.active]="showAlignmentGuides" (click)="showAlignmentGuides = !showAlignmentGuides">
+            <i class="icon-guides">📐</i>
+          </button>
+        </div>
+        <div class="device-preview">
+          <div class="device-icon active">🖥️</div>
+          <div class="device-icon">📱</div>
+          <div class="device-icon">📟</div>
+        </div>
       </div>
-      <div class="component-item" (click)="addComponent('section')">
-        <span class="component-icon">S</span>
-        <span class="component-name">Section</span>
+    </div>
+      
+      <!-- Design Tab Content -->
+      <div *ngIf="activeTabIndex === 0" class="tab-content">
+        <div class="editor-container">
+          <div class="canvas-wrapper">
+            <div #editorContainer 
+                 class="vvvebjs-editor canvas" 
+                 (dragover)="onDragOver($event)"
+                 (dragleave)="onDragLeave($event)"
+                 (drop)="onDrop($event)"
+                 (click)="onCanvasClick($event)">
+              <div class="drop-hint" *ngIf="canvasComponents.length === 0">
+                <div class="hint-icon">📦</div>
+                <h3>Start Building Your Widget</h3>
+                <p>Drag components from the left sidebar to this canvas</p>
+                <p class="hint-text">Click on components to select and edit them</p>
+              </div>
+              
+              <!-- Component count indicator -->
+              <div class="component-counter" *ngIf="canvasComponents.length > 0">
+                <span class="counter-badge">{{canvasComponents.length}} component{{canvasComponents.length !== 1 ? 's' : ''}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="component-item" (click)="addComponent('container')">
-        <span class="component-icon">C</span>
-        <span class="component-name">Container</span>
+
+      <!-- Preview Tab Content -->
+      <div *ngIf="activeTabIndex === 1" class="tab-content">
+        <div class="preview-controls">
+          <button (click)="setPreviewMode('desktop')" [disabled]="!isEditorLoaded">Desktop</button>
+          <button (click)="setPreviewMode('tablet')" [disabled]="!isEditorLoaded">Tablet</button>
+          <button (click)="setPreviewMode('mobile')" [disabled]="!isEditorLoaded">Mobile</button>
+        </div>
+        <div class="preview-container">
+          <div #previewContainer class="preview-frame"></div>
+        </div>
+      </div>
+
+      <!-- Code Tab Content -->
+      <div *ngIf="activeTabIndex === 2" class="tab-content">
+        <div class="code-tabs">
+          <div class="code-tab-buttons">
+            <button [class.active]="codeTabIndex === 0" (click)="codeTabIndex = 0">HTML</button>
+            <button [class.active]="codeTabIndex === 1" (click)="codeTabIndex = 1">CSS</button>
+            <button [class.active]="codeTabIndex === 2" (click)="codeTabIndex = 2">JavaScript</button>
+          </div>
+          
+          <div *ngIf="codeTabIndex === 0" class="code-editor">
+            <textarea [value]="getCanvasHtml()" rows="20" placeholder="HTML code here..." readonly></textarea>
+          </div>
+          
+          <div *ngIf="codeTabIndex === 1" class="code-editor">
+            <textarea [value]="getComponentStyles()" rows="20" placeholder="CSS code here..." readonly></textarea>
+          </div>
+          
+          <div *ngIf="codeTabIndex === 2" class="code-editor">
+            <textarea [value]="getComponentScripts()" rows="20" placeholder="JavaScript code here..." readonly></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Database Tab Content -->
+      <div *ngIf="activeTabIndex === 3" class="tab-content">
+        <div class="widget-form-section">
+          <h3>Widget Information</h3>
+          <form [formGroup]="widgetForm" class="widget-form">
+            <div class="form-group">
+              <label for="name">Widget Name:</label>
+              <input type="text" id="name" formControlName="name" placeholder="Enter widget name">
+            </div>
+            
+            <div class="form-group">
+              <label for="description">Description:</label>
+              <textarea id="description" formControlName="description" placeholder="Enter widget description"></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="category">Category:</label>
+              <select id="category" formControlName="category">
+                <option value="general">General</option>
+                <option value="pricing">Pricing</option>
+                <option value="contact">Contact</option>
+                <option value="newsletter">Newsletter</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>
+                <input type="checkbox" formControlName="isActive"> Active Widget
+              </label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar - Properties Panel -->
+    <div class="sidebar-right" *ngIf="showPropertiesPanel && selectedComponent">
+      <div class="properties-header">
+        <h3>Properties</h3>
+        <button class="btn-close-properties" (click)="deselectComponent()">×</button>
+      </div>
+      
+      <div class="properties-content">
+        <div class="property-tabs">
+          <button class="property-tab" [class.active]="currentPropertyTab === 'style'" (click)="currentPropertyTab = 'style'">
+            Style
+          </button>
+          <button class="property-tab" [class.active]="currentPropertyTab === 'layout'" (click)="currentPropertyTab = 'layout'">
+            Layout
+          </button>
+          <button class="property-tab" [class.active]="currentPropertyTab === 'component'" (click)="currentPropertyTab = 'component'">
+            Component
+          </button>
+        </div>
+
+        <!-- Style Properties -->
+        <div *ngIf="currentPropertyTab === 'style'" class="property-section">
+          <div class="property-group">
+            <label>Text</label>
+            <input type="text" [value]="selectedComponent?.properties?.text" 
+                   (input)="updateComponentProperty('text', getInputValue($event))" placeholder="Enter text">
+          </div>
+          
+          <div class="property-group">
+            <label>Font Size</label>
+            <input type="number" [value]="selectedComponent?.properties?.fontSize" 
+                   (input)="updateComponentProperty('fontSize', getInputNumberValue($event))" min="8" max="72">
+          </div>
+          
+          <div class="property-group">
+            <label>Font Weight</label>
+            <select [value]="selectedComponent?.properties?.fontWeight" 
+                    (change)="updateComponentProperty('fontWeight', getInputValue($event))">
+              <option value="normal">Normal</option>
+              <option value="bold">Bold</option>
+              <option value="lighter">Lighter</option>
+            </select>
+          </div>
+          
+          <div class="property-group">
+            <label>Text Color</label>
+            <input type="color" [value]="selectedComponent?.properties?.color" 
+                   (input)="updateComponentProperty('color', getInputValue($event))">
+          </div>
+          
+          <div class="property-group">
+            <label>Text Align</label>
+            <select [value]="selectedComponent?.properties?.textAlign" 
+                    (change)="updateComponentProperty('textAlign', getInputValue($event))">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+              <option value="justify">Justify</option>
+            </select>
+          </div>
+          
+          <div class="property-group">
+            <label>Background Color</label>
+            <input type="color" [value]="selectedComponent?.properties?.backgroundColor" 
+                   (input)="updateComponentProperty('backgroundColor', getInputValue($event))">
+          </div>
+          
+          <div class="property-group">
+            <label>Border Radius</label>
+            <input type="number" [value]="selectedComponent?.properties?.borderRadius" 
+                   (input)="updateComponentProperty('borderRadius', getInputNumberValue($event))" min="0" max="50">
+          </div>
+        </div>
+
+        <!-- Layout Properties -->
+        <div *ngIf="currentPropertyTab === 'layout'" class="property-section">
+          <div class="property-group">
+            <label>Width</label>
+            <input type="text" [value]="selectedComponent?.properties?.width" 
+                   (input)="updateComponentProperty('width', getInputValue($event))" placeholder="e.g., 200px, 50%">
+          </div>
+          
+          <div class="property-group">
+            <label>Height</label>
+            <input type="text" [value]="selectedComponent?.properties?.height" 
+                   (input)="updateComponentProperty('height', getInputValue($event))" placeholder="e.g., 100px, auto">
+          </div>
+          
+          <div class="property-group">
+            <label>Margin</label>
+            <div class="spacing-controls">
+              <input type="number" [value]="selectedComponent?.properties?.marginTop" 
+                     (input)="updateComponentProperty('marginTop', getInputNumberValue($event))" placeholder="Top">
+              <input type="number" [value]="selectedComponent?.properties?.marginRight" 
+                     (input)="updateComponentProperty('marginRight', getInputNumberValue($event))" placeholder="Right">
+              <input type="number" [value]="selectedComponent?.properties?.marginBottom" 
+                     (input)="updateComponentProperty('marginBottom', getInputNumberValue($event))" placeholder="Bottom">
+              <input type="number" [value]="selectedComponent?.properties?.marginLeft" 
+                     (input)="updateComponentProperty('marginLeft', getInputNumberValue($event))" placeholder="Left">
+            </div>
+          </div>
+          
+          <div class="property-group">
+            <label>Padding</label>
+            <div class="spacing-controls">
+              <input type="number" [value]="selectedComponent?.properties?.paddingTop" 
+                     (input)="updateComponentProperty('paddingTop', getInputNumberValue($event))" placeholder="Top">
+              <input type="number" [value]="selectedComponent?.properties?.paddingRight" 
+                     (input)="updateComponentProperty('paddingRight', getInputNumberValue($event))" placeholder="Right">
+              <input type="number" [value]="selectedComponent?.properties?.paddingBottom" 
+                     (input)="updateComponentProperty('paddingBottom', getInputNumberValue($event))" placeholder="Bottom">
+              <input type="number" [value]="selectedComponent?.properties?.paddingLeft" 
+                     (input)="updateComponentProperty('paddingLeft', getInputNumberValue($event))" placeholder="Left">
+            </div>
+          </div>
+        </div>
+
+        <!-- Component-specific Properties -->
+        <div *ngIf="currentPropertyTab === 'component'" class="property-section">
+          <!-- Pricing Table Properties -->
+          <div *ngIf="selectedComponent?.type === 'pricing-table'" class="pricing-properties">
+            <div class="property-group">
+              <label>Billing Cycle</label>
+              <button class="billing-toggle" [class.yearly]="pricingBillingCycle === 'yearly'" 
+                      (click)="togglePricingBillingCycle()">
+                {{pricingBillingCycle === 'monthly' ? 'Monthly' : 'Yearly'}}
+              </button>
+            </div>
+            
+            <div *ngFor="let plan of pricingPlans; let i = index" class="plan-properties">
+              <h4>{{plan.name}} Plan</h4>
+              <div class="property-group">
+                <label>Plan Name</label>
+                <input type="text" [value]="plan.name" 
+                       (input)="updatePricingPlan(i, 'name', getInputValue($event))">
+              </div>
+              <div class="property-group">
+                <label>Monthly Price</label>
+                <input type="number" [value]="plan.price.monthly" 
+                       (input)="updatePricingPlanPrice(i, 'monthly', getInputNumberValue($event))">
+              </div>
+              <div class="property-group">
+                <label>Yearly Price</label>
+                <input type="number" [value]="plan.price.yearly" 
+                       (input)="updatePricingPlanPrice(i, 'yearly', getInputNumberValue($event))">
+              </div>
+              <div class="property-group">
+                <label>
+                  <input type="checkbox" [checked]="plan.popular" 
+                         (change)="updatePricingPlan(i, 'popular', getCheckboxValue($event))">
+                  Most Popular
+                </label>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Default component properties -->
+          <div *ngIf="selectedComponent?.type !== 'pricing-table'" class="property-group">
+            <label>Component Type</label>
+            <input type="text" [value]="selectedComponent?.type" readonly>
+          </div>
+        </div>
       </div>
     </div>
   </div>

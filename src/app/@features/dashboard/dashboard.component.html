@@ -1,0 +1,196 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>My Widgets Dashboard</h1>
+        <p>Manage and organize all your created widgets</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" (click)="createNewWidget()">
+          <i class="fas fa-plus"></i>
+          Create New Widget
+        </button>
+        <button class="btn-secondary" (click)="loadWidgets()">
+          <i class="fas fa-refresh"></i>
+          Refresh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-section" *ngIf="!loading">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon total">📊</div>
+        <div class="stat-content">
+          <h3>{{ getWidgetStats().total }}</h3>
+          <p>Total Widgets</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon active">✅</div>
+        <div class="stat-content">
+          <h3>{{ getWidgetStats().active }}</h3>
+          <p>Active Widgets</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon inactive">⏸️</div>
+        <div class="stat-content">
+          <h3>{{ getWidgetStats().inactive }}</h3>
+          <p>Inactive Widgets</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon categories">📁</div>
+        <div class="stat-content">
+          <h3>{{ getCategoryCount() }}</h3>
+          <p>Categories</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label for="category-filter">Category:</label>
+        <select id="category-filter" [(ngModel)]="selectedCategory">
+          <option *ngFor="let category of categories" [value]="category.value">
+            {{ category.label }}
+          </option>
+        </select>
+      </div>
+      
+      <div class="filter-group">
+        <label for="search-filter">Search:</label>
+        <input 
+          type="text" 
+          id="search-filter" 
+          [(ngModel)]="searchTerm" 
+          placeholder="Search widgets by name or description..."
+        >
+      </div>
+      
+      <div class="filter-group">
+        <label for="sort-by">Sort by:</label>
+        <select id="sort-by" [(ngModel)]="sortBy">
+          <option *ngFor="let option of sortOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+      
+      <div class="filter-group">
+        <label for="sort-order">Order:</label>
+        <select id="sort-order" [(ngModel)]="sortOrder">
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>Loading your widgets...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="error && !loading">
+    <div class="error-icon">⚠️</div>
+    <h3>Oops! Something went wrong</h3>
+    <p>{{ error }}</p>
+    <button class="btn-primary" (click)="loadWidgets()">Try Again</button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading && !error && filteredWidgets.length === 0">
+    <div class="empty-icon">📝</div>
+    <h3>No widgets found</h3>
+    <p *ngIf="searchTerm || selectedCategory !== 'all'">
+      No widgets match your current filters. Try adjusting your search criteria.
+    </p>
+    <p *ngIf="!searchTerm && selectedCategory === 'all'">
+      You haven't created any widgets yet. Start building your first widget!
+    </p>
+    <button class="btn-primary" (click)="createNewWidget()">
+      <i class="fas fa-plus"></i>
+      Create Your First Widget
+    </button>
+  </div>
+
+  <!-- Widgets Grid -->
+  <div class="widgets-grid" *ngIf="!loading && !error && filteredWidgets.length > 0">
+    <div class="widget-card" *ngFor="let widget of filteredWidgets">
+      <div class="widget-header">
+        <div class="widget-status" [class.active]="widget.isActive">
+          <span class="status-dot"></span>
+          {{ widget.isActive ? 'Active' : 'Inactive' }}
+        </div>
+        <div class="widget-actions">
+          <button class="action-btn" (click)="editWidget(widget)" title="Edit Widget">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button class="action-btn" (click)="duplicateWidget(widget)" title="Duplicate Widget">
+            <i class="fas fa-copy"></i>
+          </button>
+          <button class="action-btn" (click)="exportWidget(widget)" title="Export Widget">
+            <i class="fas fa-download"></i>
+          </button>
+          <button class="action-btn danger" (click)="deleteWidget(widget)" title="Delete Widget">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="widget-content">
+        <h3 class="widget-name">{{ widget.name }}</h3>
+        <p class="widget-description" *ngIf="widget.description">
+          {{ widget.description }}
+        </p>
+        <div class="widget-category">
+          <span class="category-badge">{{ getCategoryLabel(widget.category) }}</span>
+        </div>
+      </div>
+      
+      <div class="widget-footer">
+        <div class="widget-meta">
+          <div class="meta-item">
+            <i class="fas fa-calendar"></i>
+            <span>Created: {{ formatDate(widget.createdAt || '') }}</span>
+          </div>
+          <div class="meta-item" *ngIf="widget.updatedAt">
+            <i class="fas fa-clock"></i>
+            <span>Updated: {{ formatDate(widget.updatedAt) }}</span>
+          </div>
+        </div>
+        
+        <div class="widget-toggle">
+          <button 
+            class="toggle-btn" 
+            [class.active]="widget.isActive"
+            (click)="toggleWidgetStatus(widget)"
+            [title]="widget.isActive ? 'Deactivate Widget' : 'Activate Widget'"
+          >
+            <i class="fas" [class.fa-toggle-on]="widget.isActive" [class.fa-toggle-off]="!widget.isActive"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Summary -->
+  <div class="results-summary" *ngIf="!loading && !error && filteredWidgets.length > 0">
+    <p>
+      Showing {{ filteredWidgets.length }} of {{ widgets.length }} widgets
+      <span *ngIf="searchTerm || selectedCategory !== 'all'">
+        (filtered results)
+      </span>
+    </p>
+  </div>
+</div>

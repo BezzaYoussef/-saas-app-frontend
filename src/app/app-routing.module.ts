@@ -1,17 +1,29 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SignupComponent } from './@shared/signup/components/signup.component';
-import { WidgetBuilderComponent } from './@features/widget-builder/components/widget-builder.component';
+import { HomeComponent } from './@public/home/home.component';
+import { SigninComponent } from './@public/auth/signin/signin.component';
+import { SignupComponent } from './@public/auth/signup/signup.component';
 
 const routes: Routes = [
   {
     path: '',
-    redirectTo: '/widget-builder',
-    pathMatch: 'full'
+    component: HomeComponent
+  },
+  {
+    path: 'signin',
+    component: SigninComponent
+  },
+  {
+    path: 'signup',
+    component: SignupComponent
+  },
+  {
+    path: 'dashboard',
+    loadChildren: () => import('./@features/dashboard/dashboard.module').then(m => m.DashboardModule)
   },
   {
     path: 'widget-builder',
-    component: WidgetBuilderComponent
+    loadChildren: () => import('./@features/widget-builder/widget-builder.module').then(m => m.WidgetBuilderModule)
   }
 ];
 
